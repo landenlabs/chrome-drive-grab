@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>DriveGrab</title>
+    <link rel="icon" href="../icons/icon32.png" />
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <h1>DriveGrab</h1>
+
+    <form id="scanForm">
+      <label for="folders">Drive folders (one URL or ID per line)</label>
+      <textarea id="folders" rows="2" spellcheck="false"
+        placeholder="https://drive.google.com/drive/folders/…"></textarea>
+      <div class="line">
+        <button id="scan" type="submit">Scan Folders</button>
+        <label><input id="recursive" type="checkbox" checked /> Include subfolders</label>
+      </div>
+    </form>
+
+    <label for="pattern">File name pattern (JavaScript regular expression)</label>
+    <input id="pattern" type="text" spellcheck="false" autocomplete="off"
+      placeholder="e.g. ^nest_.+_\d{4}-\d{2}-\d{2}\.csv$   (empty matches every file)" />
+    <div id="patternError" role="alert"></div>
+    <div class="line">
+      <label><input id="ignoreCase" type="checkbox" checked /> Ignore case</label>
+      <label><input id="matchPath" type="checkbox" /> Match folder path too</label>
+      <label>Google Docs, Sheets, Slides:
+        <select id="preset">
+          <option value="office">export as Office files</option>
+          <option value="pdf">export as PDF</option>
+          <option value="skip">skip</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="line">
+      <button id="download" disabled>Download</button>
+      <button id="stop" hidden>Stop</button>
+      <span id="status" role="status"></span>
+    </div>
+    <ul id="errors"></ul>
+    <div id="selectRow" hidden>
+      <span id="counts"></span>
+      <button id="selectAll" class="link">select all</button>
+      <button id="selectNone" class="link">select none</button>
+    </div>
+    <div id="list"></div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
